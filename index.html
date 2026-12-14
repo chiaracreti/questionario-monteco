@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionario preliminare – Corso IA Monteco</title>
+<style>
+:root{--g:#1F5C3A;--gl:#E3EEE7;--ink:#1d2421;--mut:#5b6660;--line:#d5dcd8;--err:#a12a2a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f4f6f5;line-height:1.45}
+header{background:var(--g);color:#fff;padding:28px 18px 22px}
+header .w{max-width:720px;margin:0 auto}
+header small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+header h1{margin:6px 0 4px;font-size:22px;line-height:1.25}
+header p{margin:0;opacity:.9;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+.intro{background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px;font-size:15px}
+.intro .priv{color:var(--err);font-size:13.5px;margin-top:8px}
+.prog{position:sticky;top:0;z-index:5;background:#f4f6f5;padding:8px 0}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+section{background:#fff;border-radius:12px;padding:6px 18px 14px;margin-bottom:14px}
+section>h2{font-size:15px;letter-spacing:.04em;color:var(--g);text-transform:uppercase;margin:14px 0 4px}
+.q{padding:14px 0;border-top:1px solid #eef1ef}
+.q:first-of-type{border-top:0}
+.q>label.t,.q>.t{display:block;font-weight:600;margin-bottom:8px;font-size:15.5px}
+.t .n{color:var(--g);margin-right:4px}
+.t em{font-weight:400;color:var(--mut);font-size:13.5px;font-style:normal}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer;font-size:15px}
+.opt input{margin-top:3px;accent-color:var(--g);width:17px;height:17px;flex:none}
+.opt:has(input:checked){border-color:var(--g);background:var(--gl)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale .opt{flex-direction:column;align-items:center;text-align:center;font-size:13px;padding:8px 4px;gap:4px;margin:0}
+.scale .opt input{margin:0}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--g);outline-offset:0;border-color:var(--g)}
+.altro{margin:-2px 0 6px 0;display:none}
+.altro.on{display:block}
+.hint{background:var(--gl);border-radius:9px;padding:10px 12px;font-size:14px;margin:6px 0 4px}
+.hint b{color:var(--g)}
+.proc h3{margin:16px 0 0;color:var(--g);font-size:16px}
+.task{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:grid;grid-template-columns:26px 1fr;gap:6px 8px;align-items:center}
+.task .num{font-weight:700;color:var(--g);text-align:center}
+.task .f{display:grid;grid-template-columns:1fr 1fr 90px;gap:6px}
+@media(max-width:560px){.task .f{grid-template-columns:1fr 90px}.task .f .a{grid-column:1/-1}}
+.btn{font:inherit;font-size:15px;border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid var(--g);background:#fff;color:var(--g)}
+.btn.pri{background:var(--g);color:#fff;font-weight:600;width:100%;padding:14px;font-size:16px}
+.btn:disabled{opacity:.5;cursor:default}
+.tot{font-size:13.5px;color:var(--mut);margin-top:4px}
+.err{color:var(--err);font-size:13.5px;margin-top:4px;display:none}
+.q.bad .err{display:block}
+.q.bad{scroll-margin-top:40px}
+.done{text-align:center;padding:40px 18px}
+.done h2{color:var(--g)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="w"><small>MONTECO S.p.A. — Campi Salentina</small><h1>Questionario preliminare al corso di formazione</h1><p>Intelligenza Artificiale, processi aziendali e Knowledge Core</p></div></header>
+<main id="app">
+  <div class="intro">Compilazione: circa 10 minuti. Il questionario serve a:<br>1) capire quanto conosci e usi l'Intelligenza Artificiale;<br>2) individuare i processi e le attività del tuo lavoro in cui l'IA può darti una mano.<br>Con le risposte costruiremo esercitazioni basate sul vostro lavoro reale.<div class="priv">Non inserire dati personali di utenti, informazioni riservate o credenziali.</div></div>
+  <div class="prog"><div class="bar"><i id="bar"></i></div></div>
+  <form id="f" novalidate></form>
+</main>
+<script>
+// ▼▼ Incollare qui l'URL della web app Apps Script (termina con /exec)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJqcOqYAO6pJSTX0PDNFlIk0jtelkC_jjxH_1Oy_Yp_buVYuyshTjOFOQAiYqZT16e/exec";
+// ▲▲
+const C = {"title":"QUESTIONARIO PRELIMINARE AL CORSO DI FORMAZIONE","subtitle":"Intelligenza Artificiale, processi aziendali e Knowledge Core","org":"MONTECO S.p.A. — Campi Salentina","intro":["Compilazione: circa 10 minuti. Il questionario serve a:","1) capire quanto conosci e usi l'Intelligenza Artificiale;","2) individuare i processi e le attività del tuo lavoro in cui l'IA può darti una mano.","Con le risposte costruiremo esercitazioni basate sul vostro lavoro reale."],"privacy":"Non inserire dati personali di utenti, informazioni riservate o credenziali.","areas":["Amministrazione, finanza e controllo","Personale e risorse umane","Gare, appalti e contratti","Pianificazione e gestione operativa dei servizi","Logistica, mezzi e manutenzione","Qualità, ambiente e sicurezza","Rapporti con Enti pubblici e utenza","Sistemi informativi","Altro"],"A":[{"id":"A4","q":"Come valuti la tua conoscenza generale dell'IA?","type":"radio","opts":["Nessuna","Elementare","Discreta","Buona","Avanzata"]},{"id":"A5","q":"Con quale frequenza usi strumenti di IA (anche fuori dal lavoro)?","type":"radio","opts":["Mai","Qualche volta","Ogni mese","Ogni settimana","Ogni giorno"]},{"id":"A6","q":"Quali strumenti hai usato?","note":"più risposte","type":"check","opts":["ChatGPT","Microsoft Copilot","Google Gemini","Claude","IA integrata nei software aziendali","Nessuno","Altro"]},{"id":"A7","q":"Usi l'IA per il tuo lavoro in Monteco?","type":"radio","opts":["No","Sì, con strumenti autorizzati dall'azienda","Sì, con strumenti personali","Sì, ma non so se sono autorizzati"]},{"id":"A8","q":"Per quali attività la usi?","note":"più risposte; salta se non usi l'IA","type":"check","opts":["Ricerca di informazioni","Scrittura o revisione di documenti e comunicazioni","Sintesi di documenti e normative","Analisi di dati e fogli Excel","Report e programmazione delle attività","Analisi di problemi e decisioni","Altro"]},{"id":"A9","q":"Quanto conosci rischi e regole d'uso dell'IA (privacy, riservatezza, affidabilità delle risposte)?","type":"radio","opts":["Per nulla","Poco","Abbastanza","Bene","Molto bene"]},{"id":"A10","q":"Quali difficoltà incontri o prevedi nell'usare l'IA?","note":"massimo 3","type":"check","max":3,"opts":["Non conosco abbastanza gli strumenti","Non so formulare richieste efficaci","Non mi fido delle risposte","Ho dubbi sulla riservatezza dei dati","Non vedo applicazioni al mio lavoro","Non ho tempo per sperimentare","Nessuna difficoltà particolare","Altro"]},{"id":"A11","q":"Quali competenze vorresti acquisire durante il corso?","note":"massimo 3","type":"check","max":3,"opts":["Capire come funziona l'IA","Usare bene gli strumenti generativi","Scrivere prompt efficaci","Analizzare documenti aziendali","Analizzare dati e preparare report","Automatizzare attività ripetitive","Usare Agent IA e Knowledge Core","Conoscere normativa e rischi"]}],"Binstr":"Indica 1 o 2 processi che ti impegnano di più: quelli lunghi, ripetitivi o difficili. Scomponi ogni processo nelle attività concrete (task) che svolgi, con gli strumenti usati e il tempo medio.","Bexample":"Esempio — Risposta a una richiesta di un Comune: 1. ricezione della richiesta; 2. ricerca dei documenti; 3. raccolta di informazioni dagli uffici; 4. stesura della risposta; 5. verifica e invio.","freq":["Ogni giorno","Più volte a settimana","Ogni settimana","Ogni mese","Occasionalmente"],"crit":["Ricerca di informazioni e documenti","Inserimento ripetitivo di dati","Elaborazioni manuali","Attese di altri uffici","Controlli e verifiche","Norme o procedure complesse","Difficoltà di coordinamento","Altro"],"interest":["Per nulla","Poco","Abbastanza","Molto","Moltissimo"]};
+const f = document.getElementById("f");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function choice(name, opts, type, scale){
+  const items = opts.map((o,i)=>`<label class="opt"><input type="${type}" name="${name}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("");
+  const altro = opts.includes("Altro") ? `<input type="text" class="altro" name="${name}_altro" placeholder="Specifica…">` : "";
+  return (scale?`<div class="scale">${items}</div>`:items) + altro;
+}
+function q(id, text, note, body, req){
+  return `<div class="q" data-id="${id}" ${req?'data-req="1"':''}><div class="t"><span class="n">${id}.</span>${esc(text)} ${note?`<em>(${esc(note)})</em>`:""}</div>${body}<div class="err">Risposta richiesta</div></div>`;
+}
+function proc(n){
+  const p = "P"+n;
+  let tasks = "";
+  return `<div class="proc" id="${p}"><h3>Processo ${n}${n===2?" (facoltativo)":""}</h3>
+  ${q("B1","Nome del processo e risultato che produce","",`<textarea name="${p}_nome" placeholder="Es. Risposta alle richieste dei Comuni → lettera di risposta inviata"></textarea>`, n===1)}
+  ${q("B2","Con quale frequenza lo svolgi?","",choice(p+"_freq",C.freq,"radio"), n===1)}
+  ${q("B3","Quali attività lo compongono?","fino a 5",`<div class="tasks" data-p="${p}"></div><button type="button" class="btn addt" data-p="${p}">+ Aggiungi attività</button><div class="tot" id="${p}_tot"></div>`, n===1)}
+  ${q("B4","Quali sono le principali criticità?","più risposte",choice(p+"_crit",C.crit,"checkbox"))}
+  ${q("B5","In quali attività l'IA potrebbe aiutarti di più?","",`<textarea name="${p}_ia"></textarea>`)}
+  </div>`;
+}
+let html = `<section><h2>Sezione A — Conoscenza e utilizzo dell'IA</h2>
+${q("A1","Nome e cognome","facoltativo",`<input type="text" name="A1" autocomplete="name">`)}
+${q("A2","Ruolo / mansione","",`<input type="text" name="A2">`,true)}
+${q("A3","Ufficio o area aziendale","",`<select name="A3"><option value="">— seleziona —</option>${C.areas.map(a=>`<option>${esc(a)}</option>`).join("")}</select><input type="text" class="altro" name="A3_altro" placeholder="Specifica…">`,true)}
+${C.A.map(x=>q(x.id,x.q,x.note,choice(x.id,x.opts,x.type==="radio"?"radio":"checkbox", x.opts.length===5 && x.type==="radio"), x.type==="radio")).join("")}
+</section>
+<section><h2>Sezione B — Processi e attività lavorative</h2>
+<div class="hint">${esc(C.Binstr)}<br><br><b>Esempio</b> — ${esc(C.Bexample.replace(/^Esempio — /,""))}</div>
+${proc(1)}
+<div id="p2wrap" class="hidden">${proc(2)}</div>
+<button type="button" class="btn" id="addp2" style="margin:10px 0 6px">+ Aggiungi un secondo processo</button>
+</section>
+<section><h2>Sezione C — Sperimentazione</h2>
+${q("C1","Quale attività vorresti provare con l'IA durante il corso? Hai modelli o esempi non riservati che potremmo usare?","",`<textarea name="C1"></textarea>`)}
+${q("C2","Quanto ti interessa sperimentare l'IA nel tuo lavoro?","",choice("C2",C.interest,"radio",true),true)}
+</section>
+<button class="btn pri" type="submit" id="send">Invia le risposte</button>`;
+f.innerHTML = html;
+
+// Attività dinamiche
+function addTask(p){
+  const box = f.querySelector(`.tasks[data-p="${p}"]`); const n = box.children.length+1; if(n>5) return;
+  box.insertAdjacentHTML("beforeend",`<div class="task"><div class="num">${n}</div><div class="f">
+   <input type="text" class="a" placeholder="Attività svolta" data-k="att">
+   <input type="text" placeholder="Software / documenti" data-k="sw">
+   <input type="number" min="0" inputmode="numeric" placeholder="Minuti" data-k="min"></div></div>`);
+  f.querySelector(`.addt[data-p="${p}"]`).disabled = n>=5;
+}
+["P1","P2"].forEach(p=>{for(let i=0;i<3;i++)addTask(p)});
+f.addEventListener("click",e=>{
+  if(e.target.matches(".addt")) addTask(e.target.dataset.p);
+  if(e.target.id==="addp2"){document.getElementById("p2wrap").classList.remove("hidden");e.target.remove();}
+});
+const tasksOf = p => [...f.querySelectorAll(`.tasks[data-p="${p}"] .task`)].map(t=>({
+  att:t.querySelector('[data-k=att]').value.trim(), sw:t.querySelector('[data-k=sw]').value.trim(), min:t.querySelector('[data-k=min]').value})).filter(t=>t.att);
+
+// Altro, massimo 3, totale minuti, avanzamento
+f.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.name){
+    const alt=f.querySelector(`[name="${el.name}_altro"]`);
+    if(alt){const on = el.tagName==="SELECT" ? el.value==="Altro" : [...f.querySelectorAll(`[name="${el.name}"]`)].some(x=>x.checked&&x.value==="Altro"); alt.classList.toggle("on",on);}
+    const def=C.A.find(x=>x.id===el.name);
+    if(def&&def.max){const boxes=[...f.querySelectorAll(`[name="${el.name}"]`)];const n=boxes.filter(b=>b.checked).length;boxes.forEach(b=>{if(!b.checked)b.disabled=n>=def.max});}
+  }
+  ["P1","P2"].forEach(p=>{const s=tasksOf(p).reduce((a,t)=>a+(+t.min||0),0);document.getElementById(p+"_tot").textContent=s?`Tempo complessivo stimato: ${s} minuti`:"";});
+  const qs=[...f.querySelectorAll("#app .q")].filter(x=>!x.closest(".hidden"));
+  document.getElementById("bar").style.width=(100*qs.filter(answered).length/qs.length)+"%";
+  el.closest(".q")?.classList.remove("bad");
+});
+function answered(qd){
+  return [...qd.querySelectorAll("input,textarea,select")].some(x=>(x.type==="radio"||x.type==="checkbox")?x.checked:x.value.trim()!=="");
+}
+const val = n => {const els=[...f.querySelectorAll(`[name="${n}"]`)]; if(!els.length) return "";
+  let v = (els[0].type==="checkbox"||els[0].type==="radio") ? els.filter(x=>x.checked).map(x=>x.value).join("; ") : els[0].value.trim();
+  const alt=f.querySelector(`[name="${n}_altro"]`); if(alt&&alt.value.trim()&&/Altro/.test(v)) v=v.replace("Altro","Altro: "+alt.value.trim()); return v;};
+
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const bad=[...f.querySelectorAll(".q[data-req]")].filter(x=>!x.closest(".hidden")&&!answered(x));
+  bad.forEach(x=>x.classList.add("bad"));
+  if(bad.length){bad[0].scrollIntoView({behavior:"smooth",block:"start"});return;}
+  const d={};
+  ["A1","A2","A3",...C.A.map(x=>x.id)].forEach(k=>d[k]=val(k));
+  ["P1","P2"].forEach(p=>{const t=tasksOf(p);
+    d[p+"_nome"]=val(p+"_nome"); d[p+"_frequenza"]=val(p+"_freq");
+    d[p+"_attivita"]=t.map((x,i)=>`${i+1}. ${x.att}${x.sw?" | "+x.sw:""}${x.min?" | "+x.min+" min":""}`).join("\n");
+    d[p+"_minuti_totali"]=t.reduce((a,x)=>a+(+x.min||0),0)||"";
+    d[p+"_criticita"]=val(p+"_crit"); d[p+"_ia"]=val(p+"_ia");});
+  d.C1=val("C1"); d.C2=val("C2");
+  const b=document.getElementById("send"); b.disabled=true; b.textContent="Invio in corso…";
+  try{
+    if(!SCRIPT_URL){console.log("Anteprima – dati che verrebbero inviati:",d);}
+    else await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
+    document.getElementById("app").innerHTML=`<div class="done"><h2>Grazie!</h2><p>Le tue risposte sono state registrate.${SCRIPT_URL?"":"<br><small>(Anteprima: nessun dato inviato)</small>"}</p></div>`;
+    window.scrollTo(0,0);
+  }catch(err){b.disabled=false;b.textContent="Invia le risposte";alert("Invio non riuscito. Controlla la connessione e riprova.");}
+});
+</script>
+</body>
+</html>
