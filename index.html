@@ -25,6 +25,7 @@ section>h2{font-size:15px;letter-spacing:.04em;color:var(--g);text-transform:upp
 .q:first-of-type{border-top:0}
 .q>label.t,.q>.t{display:block;font-weight:600;margin-bottom:8px;font-size:15.5px}
 .t .n{color:var(--g);margin-right:4px}
+.req{color:var(--err);font-weight:700}
 .t em{font-weight:400;color:var(--mut);font-size:13.5px;font-style:normal}
 .opt{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer;font-size:15px}
 .opt input{margin-top:3px;accent-color:var(--g);width:17px;height:17px;flex:none}
@@ -59,7 +60,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--g);outline-offse
 <body>
 <header><div class="w"><small>MONTECO S.p.A. — Campi Salentina</small><h1>Questionario preliminare al corso di formazione</h1><p>Intelligenza Artificiale, processi aziendali e Knowledge Core</p></div></header>
 <main id="app">
-  <div class="intro">Compilazione: circa 10 minuti. Il questionario serve a:<br>1) capire quanto conosci e usi l'Intelligenza Artificiale;<br>2) individuare i processi e le attività del tuo lavoro in cui l'IA può darti una mano.<br>Con le risposte costruiremo esercitazioni basate sul vostro lavoro reale.<div class="priv">Non inserire dati personali di utenti, informazioni riservate o credenziali.</div></div>
+  <div class="intro">Compilazione: circa 10 minuti. Il questionario serve a:<br>1) capire quanto conosci e usi l'Intelligenza Artificiale;<br>2) individuare i processi e le attività del tuo lavoro in cui l'IA può darti una mano.<br>Con le risposte costruiremo esercitazioni basate sul vostro lavoro reale.<div class="priv">Non inserire dati personali di utenti, informazioni riservate o credenziali.</div><div style="font-size:13.5px;color:var(--mut);margin-top:6px">Le domande con <span class="req">*</span> sono obbligatorie.</div></div>
   <div class="prog"><div class="bar"><i id="bar"></i></div></div>
   <form id="f" novalidate></form>
 </main>
@@ -77,7 +78,7 @@ function choice(name, opts, type, scale){
   return (scale?`<div class="scale">${items}</div>`:items) + altro;
 }
 function q(id, text, note, body, req){
-  return `<div class="q" data-id="${id}" ${req?'data-req="1"':''}><div class="t"><span class="n">${id}.</span>${esc(text)} ${note?`<em>(${esc(note)})</em>`:""}</div>${body}<div class="err">Risposta richiesta</div></div>`;
+  return `<div class="q" data-id="${id}" ${req?'data-req="1"':''}><div class="t"><span class="n">${id}.</span>${esc(text)}${req?' <span class="req" title="Obbligatoria">*</span>':""} ${note?`<em>(${esc(note)})</em>`:""}</div>${body}<div class="err">Risposta richiesta</div></div>`;
 }
 function proc(n){
   const p = "P"+n;
